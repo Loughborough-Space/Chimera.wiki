@@ -15,6 +15,18 @@ Hi! I'm your first Markdown file in **StackEdit**. If you want to learn about St
 
 # Procedures
 
+## Command Text Definitions
+
+The launchpad code contains definitions for each command, allowing for the command text to be easily modified, without having to individually update each reference in the code.
+
+> _Launchpad.ino_
+```ino
+// Command codes
+#define ARM "ARM"
+#define FIRE "FIRE"
+#define ESTOP "ESTOP"
+```
+
 Synchronization is one of the biggest features of StackEdit. It enables you to synchronize any file in your workspace with other files stored in your **Google Drive**, your **Dropbox** and your **GitHub** accounts. This allows you to keep writing on other devices, collaborate with people you share the file with, integrate easily into your workflow... The synchronization mechanism takes place every minute in the background, downloading, merging, and uploading file modifications.
 
 There are two types of synchronization and they can complement each other:

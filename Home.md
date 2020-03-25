@@ -27,25 +27,63 @@ The launchpad code contains definitions for each command, allowing for the comma
 #define ESTOP "ESTOP"
 ```
 
-Synchronization is one of the biggest features of StackEdit. It enables you to synchronize any file in your workspace with other files stored in your **Google Drive**, your **Dropbox** and your **GitHub** accounts. This allows you to keep writing on other devices, collaborate with people you share the file with, integrate easily into your workflow... The synchronization mechanism takes place every minute in the background, downloading, merging, and uploading file modifications.
-
-There are two types of synchronization and they can complement each other:
-
-- The workspace synchronization will sync all your files, folders and settings automatically. This will allow you to fetch your workspace on any other device.
-	> To start syncing your workspace, just sign in with Google in the menu.
-
-- The file synchronization will keep one file of the workspace synced with one or multiple files in **Google Drive**, **Dropbox** or **GitHub**.
-	> Before starting to sync files, you must link an account in the **Synchronize** sub-menu.
-
 ## Arm
 
-You can open a file from **Google Drive**, **Dropbox** or **GitHub** by opening the **Synchronize** sub-menu and clicking **Open from**. Once opened in the workspace, any modification in the file will be automatically synced.
+The arm command is the first that must be actioned in the fire sequence, as it opens the solenoid to allow oxygen flow from the storage tank to the combustion chamber.
 
 ![Arm Procedure Flowchart](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVEJcbkEoUmVjZWl2ZSBDLUFSTSkgIC0tPiBCKE9wZW4gU29sZW5vaWQpIiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 
 ## Fire
 
-You can save any file of the workspace to **Google Drive**, **Dropbox** or **GitHub** by opening the **Synchronize** sub-menu and clicking **Save on**. Even if a file in the workspace is already synced, you can save it to another location. StackEdit can sync one file with multiple locations and accounts.
+The fire command is the command that actually initiates the firing of the rocket engine.
+**This command will only be sent by houston if the arm command has previously been sent!**
+
+<table>
+<tr>
+<td><b>STAGE</b></td>
+<td><b>ACTION</b></td>
+<td><b>DESCRIPTION</b></td>
+<td><b>IMPLEMENTATION</b></td>
+</tr>
+<tr>
+<td rowspan="2">Pre Burn</td>
+<td>OPEN Stepper Motor to x<sub>1</sub> Degrees</td>
+<td>This will open the stepper motor to a specified degree. <br><i>E.g. x<sub>1</sub> = 45</i></td>
+<td>
+   <pre lang="ino">
+   turn_right_degrees(45);
+   </pre>
+</td>
+</tr>
+<tr>
+<td>Wait for t<sub>1</sub> Seconds</td>
+<td>Wait for the specified amount of seconds <br><i>E.g. t<sub>1</sub> = 4</i></td>
+<td>
+   <pre lang="ino">
+   delay(4000);
+   </pre>
+</td>
+</tr>
+<tr>
+<td rowspan="2">Main Burn</td>
+<td>Turn ON Igniter</td>
+<td>Set the igniter pin to LOW, which will activate the igniter.</td>
+<td>
+   <pre lang="ino">
+   digitalWrite(igniter, LOW);
+   </pre>
+</td>
+</tr>
+<tr>
+<td>OPEN Stepper Motor to x<sub>1</sub> Degrees</td>
+<td>This will open the stepper motor to a specified degree. <br><i>E.g. x<sub>1</sub> = 45</i></td>
+<td>
+   <pre lang="ino">
+   turn_right_degrees(45);
+   </pre>
+</td>
+</tr>
+</table>
 
 ![Fire Procedure Flowchart](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVEJcbkEoUmVjZWl2ZSBDLUZJUkUpICAtLT4gQihPUEVOIFN0ZXBwZXIgTW90b3IgdG8geDEgRGVncmVlcylcbkIgLS0gV2FpdCBmb3IgdDEgc2Vjb25kcyAtLT4gQyhUdXJuIE9OIElnbml0ZXIpXG5DIC0tIFdhaXQgZm9yIHQyIHNlY29uZHMgLS0-IEQoT1BFTiBTdGVwcGVyIE1vdG9yIHRvIHgyIERlZ3JlZXMpXG5EIC0tIFdhaXQgZm9yIHQzIHNlY29uZHMgLS0-IEUoVHVybiBPRkYgSWduaXRlcilcbkUgLS0-IEYoQ0xPU0UgU29sZW5vaWQpXG5GIC0tPiBHKENMT1NFIFN0ZXBwZXIgTW90b3IpIiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 

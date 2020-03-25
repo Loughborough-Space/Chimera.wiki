@@ -8,9 +8,9 @@ Hi! I'm your first Markdown file in **StackEdit**. If you want to learn about St
  
 |NAME|COMMAND TEXT|PROCEDURE|
 |--|--|--|
-|Arm|C-ARM|[View](##Arm)|
-|Fire|C-FIRE|[View](##Fire)|
-|Emergency Stop|C-ESTOP|[View](##Emergency-Stop)|
+|Arm|C-ARM|[View](#Arm)|
+|Fire|C-FIRE|[View](#Fire)|
+|Emergency Stop|C-ESTOP|[View](#Emergency-Stop)|
 
 
 ## Create files and folders

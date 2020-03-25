@@ -29,28 +29,18 @@ There are two types of synchronization and they can complement each other:
 
 You can open a file from **Google Drive**, **Dropbox** or **GitHub** by opening the **Synchronize** sub-menu and clicking **Open from**. Once opened in the workspace, any modification in the file will be automatically synced.
 
-
-```mermaid
-graph LR
-A(Receive C-ARM)  --> B(Open Solenoid)
-```
+![Arm Procedure Flowchart](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVEJcbkEoUmVjZWl2ZSBDLUFSTSkgIC0tPiBCKE9wZW4gU29sZW5vaWQpIiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 
 ## Fire
 
 You can save any file of the workspace to **Google Drive**, **Dropbox** or **GitHub** by opening the **Synchronize** sub-menu and clicking **Save on**. Even if a file in the workspace is already synced, you can save it to another location. StackEdit can sync one file with multiple locations and accounts.
 
-```mermaid
-graph TB
-A(Receive C-FIRE)  --> B(OPEN Stepper Motor to x1 Degrees)
-B -- Wait for t1 seconds --> C(Turn ON Igniter)
-C -- Wait for t2 seconds --> D(OPEN Stepper Motor to x2 Degrees)
-D -- Wait for t3 seconds --> E(Turn OFF Igniter)
-E --> F(CLOSE Solenoid)
-F --> G(CLOSE Stepper Motor)
-```
+![Fire Procedure Flowchart](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVEJcbkEoUmVjZWl2ZSBDLUZJUkUpICAtLT4gQihPUEVOIFN0ZXBwZXIgTW90b3IgdG8geDEgRGVncmVlcylcbkIgLS0gV2FpdCBmb3IgdDEgc2Vjb25kcyAtLT4gQyhUdXJuIE9OIElnbml0ZXIpXG5DIC0tIFdhaXQgZm9yIHQyIHNlY29uZHMgLS0-IEQoT1BFTiBTdGVwcGVyIE1vdG9yIHRvIHgyIERlZ3JlZXMpXG5EIC0tIFdhaXQgZm9yIHQzIHNlY29uZHMgLS0-IEUoVHVybiBPRkYgSWduaXRlcilcbkUgLS0-IEYoQ0xPU0UgU29sZW5vaWQpXG5GIC0tPiBHKENMT1NFIFN0ZXBwZXIgTW90b3IpIiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 
 ## Emergency Stop
 
 Once your file is linked to a synchronized location, StackEdit will periodically synchronize it by downloading/uploading any modification. A merge will be performed if necessary and conflicts will be resolved.
 
 If you just have modified your file and you want to force syncing, click the **Synchronize now** button in the navigation bar
+
+![Emergency Stop Procedure Flowchart](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVEJcbkEoUmVjZWl2ZSBDLUVTVE9QKSAgLS0-IEIoQ0xPU0UgU29sZW5vaWQpXG5CIC0tPiBDKENMT1NFIFN0ZXBwZXIgTW90b3IpXG5DIC0tPiBEKFR1cm4gT0ZGIElnbml0ZXIpIiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
